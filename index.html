@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Tian Yishen, a Business Administration student at The Catholic University of Korea.">
+  <title>Tian Yishen | Personal Portfolio</title>
+  <style>
+    :root {
+      --navy: #101c2c;
+      --navy-soft: #18283d;
+      --ink: #172235;
+      --muted: #667386;
+      --paper: #f5f7fa;
+      --white: #ffffff;
+      --line: #e3e8ef;
+      --accent: #e6a15a;
+      --accent-light: #fff1e2;
+      --radius: 22px;
+      --shadow: 0 18px 55px rgba(16, 28, 44, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(16, 28, 44, .94);
+      backdrop-filter: blur(14px);
+      color: white;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: .12em; font-size: .88rem; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 25px; align-items: center; font-size: .88rem; color: #d7dfeb; }
+    nav a:hover { color: var(--accent); }
+    .hero {
+      color: white; background:
+        radial-gradient(circle at 82% 18%, rgba(230,161,90,.18), transparent 26%),
+        linear-gradient(135deg, var(--navy), #20344d);
+      padding: 105px 0 100px;
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 55px; align-items: center; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; font-weight: 800; }
+    h1 { margin: 18px 0 16px; font-size: clamp(2.7rem, 7vw, 5.4rem); line-height: 1.02; letter-spacing: -.055em; }
+    h1 span { color: var(--accent); }
+    .hero p { color: #d5deea; max-width: 610px; font-size: 1.08rem; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 999px; font-weight: 700; font-size: .9rem; }
+    .btn-primary { background: var(--accent); color: #1b2634; }
+    .btn-ghost { border: 1px solid rgba(255,255,255,.32); color: white; }
+    .profile-card {
+      min-height: 300px; border: 1px solid rgba(255,255,255,.18);
+      border-radius: 28px; padding: 28px; background: rgba(255,255,255,.07);
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 25px 70px rgba(0,0,0,.16);
+    }
+    .monogram { width: 88px; height: 88px; border-radius: 26px; display: grid; place-items: center; background: var(--accent); color: var(--navy); font-size: 1.8rem; font-weight: 900; letter-spacing: -.06em; }
+    .profile-card small { color: #aebed0; text-transform: uppercase; letter-spacing: .15em; }
+    .profile-card strong { display: block; font-size: 1.35rem; margin-top: 5px; }
+    section { padding: 82px 0; }
+    .section-head { max-width: 650px; margin-bottom: 34px; }
+    .kicker { color: #b87835; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; }
+    h2 { margin: 8px 0 12px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.04em; }
+    .section-head p, .muted { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+    .panel h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .panel p { margin: 0; color: var(--muted); }
+    .education { background: #edf1f6; }
+    .edu-card { display: grid; grid-template-columns: 150px 1fr; gap: 24px; background: white; border-radius: var(--radius); padding: 30px; border: 1px solid var(--line); }
+    .edu-label { color: #b87835; font-weight: 800; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .edu-card h3 { margin: 5px 0; font-size: 1.35rem; }
+    .edu-card p { margin: 5px 0 0; color: var(--muted); }
+    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .focus-card { background: white; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .number { color: var(--accent); font-size: 1.7rem; font-weight: 900; }
+    .focus-card h3 { margin: 8px 0; }
+    .focus-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .hobbies { background: var(--navy); color: white; }
+    .hobbies .section-head p { color: #bdc9d8; }
+    .hobby-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .hobby { padding: 22px 18px; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: rgba(255,255,255,.06); }
+    .hobby .symbol { font-size: 1.5rem; }
+    .hobby strong { display: block; margin-top: 9px; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--accent-light); border: 1px solid #f1d7ba; padding: 30px; border-radius: var(--radius); }
+    .contact-box p { margin: 5px 0 0; color: var(--muted); }
+    footer { background: #0b1421; color: #aeb9c8; padding: 24px 0; font-size: .82rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav { padding: 16px 0; align-items: flex-start; flex-direction: column; gap: 12px; }
+      nav { width: 100%; gap: 16px; overflow-x: auto; padding-bottom: 3px; }
+      .hero { padding: 75px 0 70px; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .profile-card { min-height: 220px; }
+      section { padding: 62px 0; }
+      .edu-card { grid-template-columns: 1fr; gap: 8px; }
+      .focus-grid { grid-template-columns: 1fr; }
+      .hobby-list { grid-template-columns: repeat(2, 1fr); }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">TIAN <span>YISHEN</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#focus">Focus</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Business Administration Student · South Korea</div>
+          <h1>Hello, I'm<br><span>Tian Yishen.</span></h1>
+          <p>
+            I am a Business Administration student at The Catholic University of Korea.
+            My academic journey has taken me from China to South Korea, where I am
+            continuing to develop my understanding of business, people, and the world.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#about">Explore My Portfolio</a>
+            <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+        <aside class="profile-card" aria-label="Profile summary">
+          <div class="monogram">TY</div>
+          <div>
+            <small>Currently studying</small>
+            <strong>Business Administration</strong>
+            <small>The Catholic University of Korea</small>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">01 / About me</div>
+          <h2>Learning across cultures.<br>Growing through experience.</h2>
+          <p>
+            I value curiosity, adaptability, and continuous learning. Studying in a
+            new country gives me opportunities to understand different perspectives
+            and broaden the way I think about business and everyday life.
+          </p>
+        </div>
+        <div class="about-grid">
+          <article class="panel">
+            <h3>My Background</h3>
+            <p>
+              After completing junior college in China, I continued my undergraduate
+              studies in South Korea. This transition has become an important part
+              of my personal and academic development.
+            </p>
+          </article>
+          <article class="panel">
+            <h3>My Approach</h3>
+            <p>
+              I believe meaningful progress comes from staying open-minded, asking
+              questions, and turning what I learn into practical understanding.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">02 / Education</div>
+          <h2>Academic journey</h2>
+          <p>A cross-border learning experience shaped by different educational environments.</p>
+        </div>
+        <article class="edu-card">
+          <div class="edu-label">Undergraduate</div>
+          <div>
+            <h3>The Catholic University of Korea</h3>
+            <p><strong>Major:</strong> Business Administration</p>
+            <p>Continuing undergraduate studies in South Korea after completing junior college in China.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">03 / Academic interests</div>
+          <h2>Areas I am exploring</h2>
+          <p>These are learning directions connected to my major, not claims of professional expertise.</p>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <div class="number">01</div>
+            <h3>Business Thinking</h3>
+            <p>Understanding how organizations make decisions, create value, and respond to change.</p>
+          </article>
+          <article class="focus-card">
+            <div class="number">02</div>
+            <h3>Digital Business</h3>
+            <p>Exploring how information systems and digital tools support modern business activities.</p>
+          </article>
+          <article class="focus-card">
+            <div class="number">03</div>
+            <h3>Global Perspectives</h3>
+            <p>Learning from different cultures and observing how markets and people connect.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="hobbies" id="interests">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">04 / Beyond the classroom</div>
+          <h2>Things I enjoy</h2>
+          <p>Interests that inspire me, help me recharge, and encourage me to see the world from new angles.</p>
+        </div>
+        <div class="hobby-list">
+          <div class="hobby"><div class="symbol">✈</div><strong>Travel</strong></div>
+          <div class="hobby"><div class="symbol">◎</div><strong>Photography</strong></div>
+          <div class="hobby"><div class="symbol">▣</div><strong>Anime</strong></div>
+          <div class="hobby"><div class="symbol">⌘</div><strong>Video Games</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <div class="kicker">05 / Contact</div>
+            <h2>Let's connect.</h2>
+            <p>For academic or professional communication, feel free to reach out by email.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:YOUR_EMAIL@example.com">Email Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Tian Yishen · Personal Portfolio</span>
+      <span>Designed and built with HTML & CSS</span>
+    </div>
+  </footer>
+</body>
+</html>
